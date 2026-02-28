@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lector QR</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body style="font-family:sans-serif; text-align:center; background:#f4f6f8;">
+
+<h2>📷 Escáner QR</h2>
+
+<button onclick="iniciar()">Iniciar escáner</button>
+
+<div id="reader" style="width:300px; margin:auto; margin-top:20px;"></div>
+
+<p id="resultado"></p>
+
+<script>
+function iniciar() {
+  const html5QrCode = new Html5Qrcode("reader");
+
+  html5QrCode.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: 250 },
+    (decodedText) => {
+      document.getElementById("resultado").innerText =
+        "Código detectado: " + decodedText;
+      html5QrCode.stop();
+    }
+  ).catch(err => {
+    alert("Error cámara: " + err);
+  });
+}
+</script>
+
+</body>
+</html>
